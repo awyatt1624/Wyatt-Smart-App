@@ -201,7 +201,8 @@
 
         var all = [];
         codes.forEach(function (code) { all = all.concat(byCode[code]); });
-        document.getElementById("observations-empty").hidden = all.length !== 0;
+        // Show the empty state only when every requested search succeeded and found nothing.
+        document.getElementById("observations-empty").hidden = failed || all.length !== 0;
         if (failed) {
           showObservationError("Some recent results could not be retrieved. Results that are available are shown below.");
         }
